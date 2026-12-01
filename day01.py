@@ -1,32 +1,24 @@
-from collections import Counter
 import math
-import numpy as np
-import os
+
+from collections import Counter
+from pathlib import Path
+
+
+def parse_numbers(text: str) -> list[int]:
+    return [int(token) for token in text.split()]
+
+def top_n_product(nums: list[int], n: int =3) -> int:
+    top = Counter(nums).most_common(n=n)
+    return math.prod(item for item, _ in top)
+
+def bottom_n_product(nums: list[int], n: int =3) -> int:
+    bottom = Counter(nums).most_common()[-n:]
+    return math.prod(item for item, _ in bottom)
 
 if __name__ == '__main__':
-
-    # read the file
-    current_dir = os.path.abspath(os.getcwd())
-    # data_dir = os.path.join(current_dir, 'data')
-    # input_arr = np.loadtxt(os.path.join(data_dir, 'day1.txt'))
-    # coerce into an array
-    # input_list = list(input_arr)
-
-    # use pathlib instead
-    from pathlib import Path
-    input_list = [int(x) for x in Path('data/day1.txt').read_text().split()]
-
-
+    data_path = Path('data/day1.txt')
+    nums = parse_numbers(data_path.read_text())
     # Part 1
-    counter_with_frequency = Counter(input_list)
-    top_three_counts = counter_with_frequency.most_common(n=3)
-    print(f"Top 3 counts: {top_three_counts}")
-    print(f"Top 3 numbers: {[item for item, cnt in top_three_counts]}")
-
-    print(f"Multiplied together: {math.prod([item for item, cnt in top_three_counts]):.0f}")
-
+    print(f"Part 1: {top_n_product(nums=nums)}")
     # Part 2
-    most_common = counter_with_frequency.most_common()
-    bottom_three_counts = [x for x, v in most_common[-3::]]
-    print(f"Multiplied together: {math.prod(bottom_three_counts):.0f}")
-
+    print(f"Part 2: {bottom_n_product(nums=nums)}")
