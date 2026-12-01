@@ -23,3 +23,7 @@ if __name__ == '__main__':
     print(f"Multiplied together: {math.prod([item for item, cnt in top_three_counts])}")
 
     # Part 2
+    bottom_three_counts_with_frequency = [counter_with_frequency.most_common()[-i] for i in range(1,4)]
+    print(f"Multiplied together: {math.prod([item for item, cnt in bottom_three_counts_with_frequency])}")
+
+    # two gold stars
