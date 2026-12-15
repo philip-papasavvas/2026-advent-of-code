@@ -49,8 +49,6 @@ route = input_route
 # Q2:
 # start at red
 
-starting_point = 'r'
-chain  = 'roygbv' # chain stays the same
 route = 'rybryb'
 route_list= list(route)
 
@@ -66,10 +64,26 @@ assert calculate_distance_to_point(start_point='r', end_point='r') == 6
 assert calculate_distance_to_point(start_point='r', end_point='y') == 2
 
 
-
 from collections import Counter
+starting_point = 'r'
+chain  = 'roygbv' # chain stays the same
 destination_points_counter = Counter(route_list)
-for point, frequency in destination_points_counter.items():
-    distance_to_unique_point = calculate_distance_to_point(start_point=starting_point, end_point=point)
-    print(f"Distance to unique point {point}: {distance_to_unique_point}")
+# distances_to_point_dct = {}
+route_to_take = [starting_point]
+print(f'The starting point is as follows: {starting_point}')
 
+while sum(destination_points_counter.values()) > 0:
+    for point, frequency in destination_points_counter.items():
+        # reset this each time
+        distances_to_point_dct = {}
+        distance_to_unique_point = calculate_distance_to_point(start_point=starting_point, end_point=point)
+        distances_to_point_dct[point] = distance_to_unique_point
+        # print(f"Distance to unique point {point}: {distance_to_unique_point}")
+        # so here we should choose the max distance, which is the point
+        next_point = max(distances_to_point_dct, key=distances_to_point_dct.get)
+        route_to_take.append(next_point)
+        destination_points_counter[next_point] -= 1
+        print(f'next point to take is {next_point}, this is the next starting point {starting_point}')
+        starting_point = next_point
+        print(f'The route taken so far is: {route_to_take}')
+        # print(destination_points_counter)
