@@ -49,3 +49,13 @@ def is_square(grid, r, c, k) -> bool:
     return set(corners) == set('#')
 
 print(is_square(grid, r=0, c=0, k=4))
+
+new_input_grid = """
+.#..#
+.....
+.....
+.#..#
+.....
+"""
+
+print(is_square(grid=new_input_grid.strip().split(), r=0, c=1, k=3))
